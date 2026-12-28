@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Pygame Academy | Beginner to Advanced</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--brand:#6257e8;--brand2:#e9e7ff;--code:#111827;--green:#0f9d78}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:#111827;color:#e5e7eb;padding:24px 16px}
+.brand{font-size:19px;font-weight:800;letter-spacing:.2px;padding:0 10px 5px}.tagline{font-size:12px;color:#aab4c5;padding:0 10px 18px}
+.search{width:100%;padding:11px 12px;border:1px solid #374151;border-radius:9px;background:#1f2937;color:white;margin:0 0 16px;outline:none}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#8793a7;padding:12px 10px 5px;font-weight:800}
+nav a{display:block;color:#cbd5e1;text-decoration:none;font-size:13px;padding:7px 10px;border-radius:7px;margin:1px 0}
+nav a:hover,nav a.active{background:#312e81;color:white}
+main{max-width:1050px;width:100%;padding:42px 52px 90px;margin:auto}
+.hero{background:linear-gradient(125deg,#24205f,#635bdf 62%,#8b83ff);color:white;border-radius:22px;padding:38px 40px;margin-bottom:28px;box-shadow:0 14px 35px #34308022}
+.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;opacity:.8}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:12px 0}
+.hero p{max-width:690px;color:#eeedff;font-size:17px}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.pill{font-size:12px;background:#ffffff20;border:1px solid #ffffff35;padding:6px 11px;border-radius:99px}
+.card,.lesson{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:25px 27px;margin:18px 0;box-shadow:0 4px 18px #1c2c4b08}
+h2{font-size:27px;line-height:1.25;margin:0 0 15px}h3{font-size:19px;margin:22px 0 8px}h4{font-size:15px;margin:17px 0 7px}
+p{margin:9px 0}ul,ol{padding-left:23px}li{margin:5px 0}.muted{color:var(--muted)}.callout{background:#f0efff;border-left:4px solid var(--brand);padding:13px 16px;border-radius:8px;margin:15px 0}
+.success{background:#e9f8f2;border-left-color:var(--green)}pre{background:var(--code);color:#e5e7eb;padding:17px 18px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.55;tab-size:4}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}p code,li code,td code{background:#eef0f6;color:#4338a8;padding:2px 5px;border-radius:4px;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 11px;vertical-align:top}th{background:#f7f8fc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{padding:15px;border:1px solid var(--line);border-radius:11px;background:#fafbff}.tile b{display:block;margin-bottom:4px}
+.lesson-num{font-size:11px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:1px}
+.exercise{background:#fff9e9;border:1px solid #f3e4b7;border-radius:10px;padding:14px 17px;margin:14px 0}
+details{border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin:10px 0;background:#fbfcff}summary{cursor:pointer;font-weight:700}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:30px}
+.toplink{display:inline-block;color:var(--brand);font-weight:700;text-decoration:none;margin-top:10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto;max-height:55vh}.nav-label{padding-top:8px}main{padding:22px 15px 60px}.hero{padding:28px 23px}.card,.lesson{padding:21px 18px}}
+@media print{aside{display:none}.layout{display:block}main{max-width:none;padding:0}.hero{background:#eee;color:#111;box-shadow:none}.hero p{color:#333}body{background:white}.card,.lesson{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+ <div class="brand">🐍 Pygame Academy</div><div class="tagline">A step-by-step Python game development course</div>
+ <input class="search" id="search" type="search" placeholder="Search lessons…" aria-label="Search index">
+ <nav id="nav">
+  <div class="nav-label">Start here</div>
+  <a href="#overview">Course overview</a><a href="#setup">Installation & setup</a><a href="#prerequisites">Python prerequisites</a>
+  <div class="nav-label">Phase 1 · Fundamentals</div>
+  <a href="#lesson1">01 · Import & initialise</a><a href="#lesson2">02 · Create a window</a><a href="#lesson3">03 · Coordinates</a><a href="#lesson4">04 · Draw shapes</a><a href="#lesson5">05 · Text & images</a>
+  <div class="nav-label">Phase 2 · Interaction</div>
+  <a href="#lesson6">06 · The game loop</a><a href="#lesson7">07 · Keyboard input</a><a href="#lesson8">08 · Mouse input</a><a href="#lesson9">09 · Movement & animation</a><a href="#lesson10">10 · Timing & FPS</a>
+  <div class="nav-label">Phase 3 · Game development</div>
+  <a href="#lesson11">11 · Collision detection</a><a href="#lesson12">12 · Random objects</a><a href="#lesson13">13 · Sound & music</a><a href="#lesson14">14 · Score & lives</a><a href="#lesson15">15 · Sprites & groups</a>
+  <div class="nav-label">Phase 4 · Advanced</div>
+  <a href="#lesson16">16 · Object-oriented games</a><a href="#lesson17">17 · Scrolling & camera</a><a href="#lesson18">18 · Menus & game states</a><a href="#lesson19">19 · Project architecture</a><a href="#lesson20">20 · Complete game</a>
+  <div class="nav-label">Practice & revision</div>
+  <a href="#projects">Project ladder</a><a href="#schedule">8-week study plan</a><a href="#reference">Quick reference</a><a href="#resources">Learning resources</a>
+ </nav>
+</aside>
+<main>
+<section class="hero" id="top">
+ <div class="eyebrow">Beginner → Intermediate → Advanced</div>
+ <h1>Learn Python Pygame<br>by building games.</h1>
+ <p>A guided course for students. Learn the library from the very beginning, understand each concept, run the examples, and practise by creating your own 2D games.</p>
+ <div class="pills"><span class="pill">20 structured lessons</span><span class="pill">8-week study plan</span><span class="pill">8 practical projects</span><span class="pill">Beginner friendly</span></div>
+</section>
+<section class="card" id="overview">
+<h2>Course overview</h2>
+<p><b>Pygame</b> is a Python library for creating 2D games and multimedia applications. It provides tools for windows, graphics, keyboard and mouse input, animation, sound, collision detection and game timing.</p>
+<div class="grid">
+<div class="tile"><b>Phase 1 · Fundamentals</b><span class="muted">Lessons 1–5 · Draw and display</span></div>
+<div class="tile"><b>Phase 2 · Interaction</b><span class="muted">Lessons 6–10 · Input and movement</span></div>
+<div class="tile"><b>Phase 3 · Game logic</b><span class="muted">Lessons 11–15 · Collisions, sprites, score</span></div>
+<div class="tile"><b>Phase 4 · Advanced</b><span class="muted">Lessons 16–20 · Complete games</span></div>
+</div>
+<div class="callout"><b>How to study:</b> Read the explanation, type the code yourself, run it, change one value at a time, and complete the exercises before moving to the next lesson.</div>
+</section>
+<section class="card" id="prerequisites">
+<h2>Python prerequisites</h2><p>You should be familiar with these Python concepts. If a topic is new, revise it while following the course.</p>
+<table><tr><th>Python concept</th><th>How it is used in games</th></tr>
+<tr><td>Variables and data types</td><td>Position, speed, score and lives</td></tr><tr><td>if / elif / else</td><td>Game rules and collision conditions</td></tr><tr><td>for and while loops</td><td>Game loop and repeated operations</td></tr><tr><td>Functions</td><td>Organising game tasks</td></tr><tr><td>Lists and dictionaries</td><td>Managing objects and settings</td></tr><tr><td>Classes and objects</td><td>Players, enemies, bullets and game scenes</td></tr><tr><td>Modules</td><td>Splitting a large game into files</td></tr></table>
+</section>
+<section class="card" id="setup">
+<h2>Installation and setup</h2>
+<ol><li>Install Python 3 from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>.</li><li>Open Command Prompt or your IDE terminal.</li><li>Check Python: <code>python --version</code>.</li><li>Install Pygame: <code>python -m pip install pygame</code>.</li><li>Check the installation by running the example game: <code>python -m pygame.examples.aliens</code>.</li></ol>
+<pre><code>import pygame
+print(pygame.version.ver)</code></pre>
+<p class="muted">Recommended tools: Python IDLE, VS Code or PyCharm. Use a recent stable Pygame 2 release.</p>
+</section>
+
+<section class="lesson" id="lesson1"><div class="lesson-num">Lesson 01 · Fundamentals</div><h2>Importing and initialising Pygame</h2>
+<p>First, import the library. Then initialise the Pygame modules your program needs. At the end, quit Pygame to release resources.</p>
+<pre><code>import pygame
+
+pygame.init()
+
+# Your Pygame instructions go here
+
+pygame.quit()</code></pre>
+<table><tr><th>Statement</th><th>Purpose</th></tr><tr><td><code>import pygame</code></td><td>Imports the library into the program.</td></tr><tr><td><code>pygame.init()</code></td><td>Initialises the imported Pygame modules.</td></tr><tr><td><code>pygame.quit()</code></td><td>Shuts down Pygame modules and releases resources.</td></tr></table>
+<div class="exercise"><b>Practise</b><ol><li>Write a program to import Pygame.</li><li>Initialise Pygame and print “Pygame is ready”.</li><li>Close Pygame using <code>pygame.quit()</code>.</li></ol></div></section>
+
+<section class="lesson" id="lesson2"><div class="lesson-num">Lesson 02 · Fundamentals</div><h2>Creating your first game window</h2>
+<p>The display is the window where the game appears. <code>set_mode()</code> creates a display Surface. The size is given as <code>(width, height)</code> in pixels.</p>
+<pre><code>import pygame
+
+pygame.init()
+
+screen = pygame.display.set_mode((800, 600))
+pygame.display.set_caption("My First Pygame")
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+pygame.quit()</code></pre>
+<ul><li><code>pygame.display.set_mode((800, 600))</code>: creates an 800 × 600 window.</li><li><code>pygame.display.set_caption()</code>: sets the title-bar text.</li><li><code>pygame.event.get()</code>: retrieves pending events.</li><li><code>pygame.QUIT</code>: event generated when the window is asked to close.</li></ul>
+<div class="callout"><b>Why the loop?</b> Without a running event loop, the program may finish immediately and the window will close. The loop keeps checking for events.</div>
+<div class="exercise"><b>Practise</b><ol><li>Create a 600 × 400 window.</li><li>Change the title to “My Game”.</li><li>Create a 1000 × 700 window.</li><li>Close the window only when the close button is selected.</li></ol></div></section>
+
+<section class="lesson" id="lesson3"><div class="lesson-num">Lesson 03 · Fundamentals</div><h2>Understanding the coordinate system</h2>
+<p>Pygame uses a screen coordinate system. The origin <code>(0, 0)</code> is at the top-left. X increases to the right; Y increases downwards.</p>
+<div class="grid"><div class="tile"><b>(0, 0)</b><span class="muted">Top-left</span></div><div class="tile"><b>(400, 300)</b><span class="muted">Centre of 800 × 600</span></div><div class="tile"><b>(800, 0)</b><span class="muted">Top-right boundary</span></div><div class="tile"><b>(0, 600)</b><span class="muted">Bottom-left boundary</span></div></div>
+<pre><code>import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+running = True
+
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    screen.fill("white")
+    pygame.draw.circle(screen, "red", (400, 300), 50)
+    pygame.display.flip()
+
+pygame.quit()</code></pre>
+<p><code>pygame.draw.circle(surface, colour, centre, radius)</code> draws a circle. Here, its centre is <code>(400, 300)</code> and its radius is 50 pixels.</p>
+<div class="exercise"><b>Practise:</b> Change the circle centre to <code>(100, 100)</code>, <code>(200, 300)</code>, <code>(600, 400)</code> and <code>(400, 100)</code>. Observe the position.</div></section>
+
+<section class="lesson" id="lesson4"><div class="lesson-num">Lesson 04 · Fundamentals</div><h2>Drawing shapes</h2>
+<p>The <code>pygame.draw</code> module provides functions for drawing geometric shapes on a Surface.</p>
+<pre><code># Line: surface, colour, start point, end point, width
+pygame.draw.line(screen, "red", (100, 100), (500, 100), 5)
+
+# Rectangle: surface, colour, (x, y, width, height)
+pygame.draw.rect(screen, "blue", (100, 100, 200, 100))
+
+# Circle: surface, colour, centre, radius
+pygame.draw.circle(screen, "green", (400, 300), 50)
+
+# Ellipse: surface, colour, bounding rectangle
+pygame.draw.ellipse(screen, "yellow", (100, 100, 200, 100))
+
+# Polygon: surface, colour, list of vertex coordinates
+pygame.draw.polygon(screen, "purple",
+                    [(400, 100), (300, 250), (500, 250)])</code></pre>
+<h3>Mini project: Draw a house</h3>
+<pre><code>import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+pygame.display.set_caption("Drawing a House")
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    screen.fill("skyblue")
+
+    # House body
+    pygame.draw.rect(screen, "orange", (250, 250, 300, 250))
+
+    # Roof
+    pygame.draw.polygon(screen, "red",
+                        [(220, 250), (400, 100), (580, 250)])
+
+    # Door and windows
+    pygame.draw.rect(screen, "brown", (370, 370, 70, 130))
+    pygame.draw.rect(screen, "white", (280, 300, 70, 70))
+    pygame.draw.rect(screen, "white", (450, 300, 70, 70))
+
+    # Ground
+    pygame.draw.rect(screen, "green", (0, 500, 800, 100))
+
+    pygame.display.flip()
+
+pygame.quit()</code></pre>
+<div class="exercise"><b>Practise:</b> Draw a traffic signal, a car using rectangles and circles, a tree, a house with a chimney, and a cartoon face.</div></section>
+
+<section class="lesson" id="lesson5"><div class="lesson-num">Lesson 05 · Fundamentals</div><h2>Colours, text and images</h2>
+<h3>RGB colours</h3><p>RGB means Red, Green and Blue. Each component normally ranges from 0 to 255.</p>
+<pre><code>RED = (255, 0, 0)
+GREEN = (0, 255, 0)
+BLUE = (0, 0, 255)
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+
+screen.fill((255, 255, 0))  # Yellow background</code></pre>
+<h3>Displaying text</h3>
+<pre><code>font = pygame.font.Font(None, 50)
+text = font.render("Welcome to Pygame", True, (255, 0, 0))
+screen.blit(text, (200, 250))</code></pre>
+<p><code>Font(None, 50)</code> creates a default font of size 50. <code>render()</code> creates a text Surface. <code>blit()</code> copies that Surface onto the display.</p>
+<h3>Loading and displaying an image</h3>
+<pre><code>player = pygame.image.load("player.png").convert_alpha()
+player = pygame.transform.scale(player, (100, 100))
+screen.blit(player, (100, 200))</code></pre>
+<p>Keep <code>player.png</code> in the project folder. <code>convert_alpha()</code> prepares an image while preserving per-pixel transparency. <code>scale()</code> resizes it.</p>
+<div class="exercise"><b>Mini project:</b> Create a welcome screen containing a background colour, game title, player image and “Press SPACE to start” message.</div></section>
+
+<section class="lesson" id="lesson6"><div class="lesson-num">Lesson 06 · Interaction</div><h2>Understanding the game loop</h2>
+<p>The game loop repeatedly handles events, updates the game state, draws the frame and updates the display.</p>
+<ol><li><b>Event handling:</b> check keyboard, mouse and window events.</li><li><b>Update:</b> calculate movement, score, collisions and game conditions.</li><li><b>Render:</b> draw the background, player, enemies and text.</li><li><b>Display:</b> present the new frame.</li></ol>
+<pre><code>running = True
+clock = pygame.time.Clock()
+
+while running:
+    # 1. Handle events
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # 2. Update game logic here
+
+    # 3. Draw the frame
+    screen.fill("white")
+
+    # 4. Display the frame
+    pygame.display.flip()
+
+    clock.tick(60)
+
+pygame.quit()</code></pre>
+<div class="exercise"><b>Practise:</b> Change the background colour when the user presses the spacebar. Use a variable to remember the current colour.</div></section>
+
+<section class="lesson" id="lesson7"><div class="lesson-num">Lesson 07 · Interaction</div><h2>Keyboard event handling</h2>
+<p>Use <code>KEYDOWN</code> to detect a key press, <code>KEYUP</code> to detect its release, and <code>pygame.key.get_pressed()</code> to check which keys are currently held.</p>
+<pre><code># Detect a key press event
+for event in pygame.event.get():
+    if event.type == pygame.KEYDOWN:
+        if event.key == pygame.K_SPACE:
+            print("Space key pressed")
+
+    if event.type == pygame.KEYUP:
+        print("A key was released")
+
+# Check held keys inside the game loop
+keys = pygame.key.get_pressed()
+
+if keys[pygame.K_LEFT]:
+    x -= speed
+if keys[pygame.K_RIGHT]:
+    x += speed
+if keys[pygame.K_UP]:
+    y -= speed
+if keys[pygame.K_DOWN]:
+    y += speed</code></pre>
+<h3>Mini project: Move a rectangle</h3>
+<pre><code>import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+x, y = 100, 100
+speed = 5
+clock = pygame.time.Clock()
+running = True
+
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT]:  x -= speed
+    if keys[pygame.K_RIGHT]: x += speed
+    if keys[pygame.K_UP]:    y -= speed
+    if keys[pygame.K_DOWN]:  y += speed
+
+    screen.fill("white")
+    pygame.draw.rect(screen, "blue", (x, y, 60, 60))
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()</code></pre>
+<div class="exercise"><b>Challenge:</b> Prevent the rectangle from moving outside the window. Hint: compare <code>x</code> and <code>y</code> with the display width and height, taking the rectangle's size into account.</div></section>
+
+<section class="lesson" id="lesson8"><div class="lesson-num">Lesson 08 · Interaction</div><h2>Mouse event handling</h2>
+<p>Mouse input is useful for buttons, drawing apps, puzzle games and click-based games.</p>
+<pre><code># Detect a mouse-button press
+if event.type == pygame.MOUSEBUTTONDOWN:
+    print("Mouse clicked at:", event.pos)
+
+# Get the current mouse position
+mouse_x, mouse_y = pygame.mouse.get_pos()</code></pre>
+<p><code>event.pos</code> gives the position at the time of the event. <code>pygame.mouse.get_pos()</code> returns the current mouse position.</p>
+<div class="exercise"><b>Mini project: Click the target</b><ol><li>Draw a circle on the screen.</li><li>Detect a mouse click.</li><li>Check whether the click is inside the target.</li><li>Increase the score when the target is clicked.</li><li>Move the target to a new random position.</li></ol><p>Hint: create a <code>pygame.Rect</code> around the target and use <code>collidepoint()</code>, or calculate the distance from the circle centre.</p></div></section>
+
+<section class="lesson" id="lesson9"><div class="lesson-num">Lesson 09 · Interaction</div><h2>Object movement and animation</h2>
+<p>An object appears to move when it is drawn at a different position in each successive frame. Clear the old frame before drawing the new position.</p>
+<pre><code>x = 100
+
+while running:
+    # Handle events here
+
+    x += 5
+
+    screen.fill("white")
+    pygame.draw.circle(screen, "red", (x, 200), 30)
+    pygame.display.flip()</code></pre>
+<p>Without <code>screen.fill()</code>, previous drawings remain visible and produce a trail. Later, you will use velocity variables and delta time to control movement consistently.</p>
+<div class="exercise"><b>Practise:</b> Make a ball move horizontally, vertically and diagonally. Then make it bounce when it reaches the screen edges. Change its direction after touching a wall.</div></section>
+
+<section class="lesson" id="lesson10"><div class="lesson-num">Lesson 10 · Interaction</div><h2>Frame rate and game timing</h2>
+<p>Frame rate is the number of frames displayed per second (FPS). A clock can limit how quickly the loop runs.</p>
+<pre><code>clock = pygame.time.Clock()
+
+# At the end of each game-loop iteration:
+clock.tick(60)  # Limit to approximately 60 FPS</code></pre>
+<h3>Delta time</h3>
+<p>Fixed movement per frame can make a game run at different speeds on different computers. Delta time measures the time since the previous frame, in seconds.</p>
+<pre><code>dt = clock.tick(60) / 1000
+x += 200 * dt  # Move at about 200 pixels per second</code></pre>
+<div class="callout"><b>Remember:</b> <code>clock.tick(60)</code> returns elapsed time in milliseconds. Dividing by 1000 converts milliseconds to seconds.</div>
+<div class="exercise"><b>Practise:</b> Compare a movement of <code>x += 5</code> per frame with <code>x += 200 * dt</code>. Observe how the speed is controlled.</div></section>
+
+<section class="lesson" id="lesson11"><div class="lesson-num">Lesson 11 · Game development</div><h2>Collision detection</h2>
+<p>Collision detection checks whether two game objects overlap or touch. It is used when a player collects a coin, hits an obstacle or touches an enemy.</p>
+<pre><code>player = pygame.Rect(100, 100, 50, 50)
+enemy = pygame.Rect(130, 120, 50, 50)
+
+if player.colliderect(enemy):
+    print("Collision detected")</code></pre>
+<table><tr><th>Method</th><th>Purpose</th></tr><tr><td><code>colliderect()</code></td><td>Checks overlap between two rectangles.</td></tr><tr><td><code>collidepoint()</code></td><td>Checks whether a point is inside a rectangle.</td></tr><tr><td><code>collidelist()</code></td><td>Checks collision against a list of rectangles.</td></tr><tr><td><code>collidelistall()</code></td><td>Returns all colliding indexes in a list.</td></tr></table>
+<div class="exercise"><b>Practise:</b> Draw a player rectangle and a coin rectangle. Increase the score when the player touches the coin. Move the coin after it is collected.</div></section>
+
+<section class="lesson" id="lesson12"><div class="lesson-num">Lesson 12 · Game development</div><h2>Random numbers and object generation</h2>
+<p>Random positions and choices make games less predictable. Python's built-in <code>random</code> module is often used with Pygame.</p>
+<pre><code>import random
+
+x = random.randint(0, 750)
+colour = random.choice(["red", "blue", "green", "yellow"])</code></pre>
+<p><code>randint(a, b)</code> includes both endpoints. Choose a range that keeps the complete object inside the screen.</p>
+<div class="exercise"><b>Mini project: Falling objects</b><ol><li>Generate an object at a random horizontal position.</li><li>Move it down a few pixels each frame.</li><li>When it reaches the bottom, reset it to the top at a new random position.</li><li>Extend the game by generating multiple objects.</li></ol></div></section>
+
+<section class="lesson" id="lesson13"><div class="lesson-num">Lesson 13 · Game development</div><h2>Sound effects and background music</h2>
+<p>Pygame's mixer module loads and plays sound effects and music. Use short sound files for actions such as collecting a coin or clicking a button.</p>
+<pre><code>pygame.mixer.init()
+
+# Sound effect
+click_sound = pygame.mixer.Sound("click.wav")
+click_sound.play()
+
+# Background music
+pygame.mixer.music.load("background.mp3")
+pygame.mixer.music.play(-1)  # Repeat continuously</code></pre>
+<p>Keep audio files in your project folder or an organised <code>sounds</code> folder. Ensure the file paths match your project structure.</p>
+<div class="exercise"><b>Practise:</b> Play a sound when the player collects an object. Add background music and create a key to mute or stop the music.</div></section>
+
+<section class="lesson" id="lesson14"><div class="lesson-num">Lesson 14 · Game development</div><h2>Score, lives and game-over conditions</h2>
+<p>Use variables to track the player's progress. Update the score when an object is collected and reduce lives when an object is missed.</p>
+<pre><code>score = 0
+lives = 3
+
+# When the player collects an object:
+score += 10
+
+# When the player misses an object:
+lives -= 1
+
+font = pygame.font.Font(None, 36)
+score_text = font.render("Score: " + str(score), True, "white")
+screen.blit(score_text, (10, 10))</code></pre>
+<p>When <code>lives == 0</code>, change the game state to a game-over screen instead of continuing normal play.</p>
+<div class="exercise"><b>Practise:</b> Build a Catch the Objects game with a score, three lives, a game-over message and a restart option.</div></section>
+
+<section class="lesson" id="lesson15"><div class="lesson-num">Lesson 15 · Game development</div><h2>Sprites and sprite groups</h2>
+<p>A sprite is a game object managed using Pygame's sprite system. Examples include a player, enemy, bullet, coin or power-up. Groups help manage many sprites together.</p>
+<pre><code>class Player(pygame.sprite.Sprite):
+    def __init__(self):
+        super().__init__()
+        self.image = pygame.Surface((50, 50))
+        self.image.fill("blue")
+        self.rect = self.image.get_rect()
+
+player = Player()
+all_sprites = pygame.sprite.Group()
+all_sprites.add(player)
+
+# In the drawing part of the game loop:
+all_sprites.draw(screen)</code></pre>
+<p>Sprite objects commonly use an <code>image</code> Surface and a <code>rect</code> rectangle. Groups can update and draw collections of sprites.</p>
+<div class="exercise"><b>Practise:</b> Create a player sprite and three enemy sprites. Add them to a group and display them together.</div></section>
+
+<section class="lesson" id="lesson16"><div class="lesson-num">Lesson 16 · Advanced</div><h2>Object-oriented game development</h2>
+<p>As games grow, classes help keep each object's data and behaviour together. Learn constructors, instance attributes, methods, inheritance and encapsulation.</p>
+<div class="grid"><div class="tile"><b>Player class</b><span class="muted">Position, movement, health</span></div><div class="tile"><b>Enemy class</b><span class="muted">Position, movement, attack</span></div><div class="tile"><b>Bullet class</b><span class="muted">Direction, speed, collision</span></div><div class="tile"><b>Game class</b><span class="muted">State, events, update, drawing</span></div></div>
+<pre><code>class Player:
+    def __init__(self, x, y, speed):
+        self.x = x
+        self.y = y
+        self.speed = speed
+
+    def move_right(self):
+        self.x += self.speed
+
+player = Player(100, 200, 5)
+player.move_right()</code></pre>
+<div class="exercise"><b>Practise:</b> Create a Player class with position and speed attributes, plus methods to move left, right, up and down.</div></section>
+
+<section class="lesson" id="lesson17"><div class="lesson-num">Lesson 17 · Advanced</div><h2>Scrolling backgrounds and camera movement</h2>
+<p>In a large game world, the player may stay near the centre of the screen while the camera view moves through the world. This creates the feeling of travelling through a larger environment.</p>
+<ul><li>Distinguish world coordinates from screen coordinates.</li><li>Use a camera offset to translate world positions onto the screen.</li><li>Repeat background images to create continuous scrolling.</li><li>Keep the player and world boundaries within the intended game area.</li></ul>
+<pre><code># Concept: convert world position to screen position
+screen_x = world_x - camera_x
+screen_y = world_y - camera_y</code></pre>
+<div class="exercise"><b>Practise:</b> Create a horizontally scrolling background. Then add a player sprite and make the camera follow the player.</div></section>
+
+<section class="lesson" id="lesson18"><div class="lesson-num">Lesson 18 · Advanced</div><h2>Menus, pause and game states</h2>
+<p>A complete game usually has different screens. A game-state variable controls which screen and logic should be active.</p>
+<pre><code>START = "start"
+PLAYING = "playing"
+PAUSED = "paused"
+GAME_OVER = "game_over"
+
+game_state = START
+
+# Inside the game loop:
+if game_state == START:
+    # Draw the start screen
+    pass
+elif game_state == PLAYING:
+    # Update and draw the game
+    pass
+elif game_state == PAUSED:
+    # Draw the pause screen
+    pass
+elif game_state == GAME_OVER:
+    # Draw the game-over screen
+    pass</code></pre>
+<div class="exercise"><b>Practise:</b> Add a start screen, a playing screen, a pause key, a game-over screen and a restart option.</div></section>
+
+<section class="lesson" id="lesson19"><div class="lesson-num">Lesson 19 · Advanced</div><h2>Game architecture and project organisation</h2>
+<p>Do not keep a large game in one long Python file. Split related classes, settings and assets into separate files.</p>
+<pre><code>MyGame/
+│
+├── main.py
+├── settings.py
+├── player.py
+├── enemy.py
+├── bullet.py
+│
+├── images/
+│   ├── player.png
+│   └── enemy.png
+│
+└── sounds/
+    ├── shoot.wav
+    └── background.mp3</code></pre>
+<p>Learn imports between modules, relative asset paths, reusable functions, configuration files, debugging and basic performance profiling.</p>
+<div class="exercise"><b>Practise:</b> Move the Player class into <code>player.py</code>, settings into <code>settings.py</code>, and import them into <code>main.py</code>.</div></section>
+
+<section class="lesson" id="lesson20"><div class="lesson-num">Lesson 20 · Advanced</div><h2>Build a complete game</h2>
+<p>Bring the concepts together in a polished 2D game. A suitable first capstone is a Space Shooter.</p>
+<ul><li>Start screen and instructions.</li><li>Player movement and boundaries.</li><li>Enemy generation and movement.</li><li>Bullets and collision detection.</li><li>Score, lives and difficulty progression.</li><li>Sound effects and background music.</li><li>Pause, game-over and restart screens.</li><li>Organised source files and asset folders.</li></ul>
+<div class="callout success"><b>Completion goal:</b> You should be able to explain the game loop, write the main classes, add a new feature, find and fix a bug, and build a small game without copying a complete tutorial.</div></section>
+
+<section class="card" id="projects">
+<h2>Project ladder: practise by building</h2>
+<table><tr><th>Project</th><th>Level</th><th>Concepts to practise</th></tr>
+<tr><td>1. Bouncing Ball</td><td>Beginner</td><td>Drawing, movement, boundaries, direction</td></tr>
+<tr><td>2. Click the Target</td><td>Beginner</td><td>Mouse events, random positions, score, timer</td></tr>
+<tr><td>3. Catch Falling Objects</td><td>Intermediate</td><td>Keyboard, random generation, collisions, lives</td></tr>
+<tr><td>4. Snake</td><td>Intermediate</td><td>Lists, grid movement, collisions, difficulty</td></tr>
+<tr><td>5. Pong</td><td>Intermediate</td><td>Multiple objects, ball movement, collision response</td></tr>
+<tr><td>6. Space Shooter</td><td>Advanced</td><td>Sprites, bullets, enemies, sound, game states</td></tr>
+<tr><td>7. Platformer</td><td>Advanced</td><td>Gravity, jumping, platforms, camera, levels</td></tr>
+<tr><td>8. Car Racing</td><td>Advanced</td><td>Vehicle movement, obstacles, collision, menus</td></tr></table>
+</section>
+
+<section class="card" id="schedule">
+<h2>Suggested 8-week study plan</h2>
+<table><tr><th>Week</th><th>Topics</th><th>Target</th></tr>
+<tr><td>1</td><td>Installation, windows, coordinates, shapes</td><td>Draw scenes</td></tr>
+<tr><td>2</td><td>Text, images, game loop, events</td><td>Interactive screens</td></tr>
+<tr><td>3</td><td>Keyboard, mouse, movement, animation</td><td>Move objects</td></tr>
+<tr><td>4</td><td>Timing, collision, random generation</td><td>Small games</td></tr>
+<tr><td>5</td><td>Sound, score, lives, sprites</td><td>Catch the Objects</td></tr>
+<tr><td>6</td><td>Classes, objects, sprite groups</td><td>Snake or Pong</td></tr>
+<tr><td>7</td><td>Game states, scrolling, architecture</td><td>Space Shooter</td></tr>
+<tr><td>8</td><td>Independent project development</td><td>Complete a game</td></tr></table>
+<p><b>Suggested daily study time:</b> 45–60 minutes. Spend more time typing, testing and modifying programs than simply reading.</p>
+</section>
+
+<section class="card" id="reference">
+<h2>Pygame quick reference</h2>
+<table><tr><th>Function / attribute</th><th>Purpose</th></tr>
+<tr><td><code>pygame.init()</code></td><td>Initialise Pygame modules</td></tr><tr><td><code>pygame.quit()</code></td><td>Shut down Pygame</td></tr><tr><td><code>pygame.display.set_mode()</code></td><td>Create display window</td></tr><tr><td><code>pygame.display.set_caption()</code></td><td>Set window title</td></tr><tr><td><code>pygame.display.flip()</code></td><td>Update the complete display</td></tr><tr><td><code>pygame.event.get()</code></td><td>Retrieve events</td></tr><tr><td><code>pygame.key.get_pressed()</code></td><td>Check held keys</td></tr><tr><td><code>pygame.mouse.get_pos()</code></td><td>Get mouse position</td></tr><tr><td><code>pygame.draw.rect()</code></td><td>Draw rectangle</td></tr><tr><td><code>pygame.draw.circle()</code></td><td>Draw circle</td></tr><tr><td><code>pygame.font.Font()</code></td><td>Create font</td></tr><tr><td><code>pygame.image.load()</code></td><td>Load image</td></tr><tr><td><code>Surface.blit()</code></td><td>Copy an image or text Surface</td></tr><tr><td><code>pygame.transform.scale()</code></td><td>Resize image</td></tr><tr><td><code>pygame.Rect()</code></td><td>Create rectangle object</td></tr><tr><td><code>pygame.sprite.Group()</code></td><td>Manage sprites</td></tr><tr><td><code>pygame.time.Clock()</code></td><td>Create frame-rate clock</td></tr><tr><td><code>pygame.mixer.Sound()</code></td><td>Load sound effect</td></tr></table>
+</section>
+
+<section class="card" id="resources">
+<h2>Recommended learning resources</h2>
+<ul>
+<li><a href="https://www.pygame.org/docs/" target="_blank" rel="noopener">Official Pygame documentation</a> – reference for modules, functions and examples.</li>
+<li><a href="https://www.pygame.org/wiki/GettingStarted" target="_blank" rel="noopener">Pygame Getting Started</a> – installation and first steps.</li>
+<li><a href="https://www.pygame.org/wiki/tutorials" target="_blank" rel="noopener">Pygame tutorials</a> – community learning material.</li>
+<li><a href="https://www.youtube.com/results?search_query=Clear+Code+Pygame+tutorial" target="_blank" rel="noopener">Clear Code Pygame tutorials</a> – project-based video learning.</li>
+<li><a href="https://www.youtube.com/results?search_query=freeCodeCamp+Pygame+tutorial" target="_blank" rel="noopener">freeCodeCamp Pygame tutorials</a> – longer guided projects.</li>
+</ul>
+</section>
+<footer>Python Pygame Academy · Learn one concept, run the code, practise, then build.</footer>
+</main>
+</div>
+<script>
+const search=document.getElementById('search');
+const links=[...document.querySelectorAll('#nav a')];
+search.addEventListener('input',()=>{
+ const q=search.value.toLowerCase().trim();
+ links.forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?'block':'none');
+ document.querySelectorAll('.nav-label').forEach(label=>{
+   let el=label.nextElementSibling, visible=false;
+   while(el && !el.classList.contains('nav-label')){if(el.tagName==='A'&&el.style.display!=='none')visible=true;el=el.nextElementSibling}
+   label.style.display=visible?'block':'none';
+ });
+});
+const sections=[...document.querySelectorAll('main section[id]')];
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){
+   links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+ }});
+},{rootMargin:'-15% 0px -75% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
